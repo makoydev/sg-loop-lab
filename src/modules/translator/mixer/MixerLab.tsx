@@ -150,7 +150,7 @@ function Notepad({
                         </span>
                       </>
                     ) : (
-                      <span className="text-[13px] text-ink-3/80">Waiting for this part.</span>
+                      <span className="text-[13px] text-ink-3">Waiting for this part.</span>
                     )}
                   </motion.div>
                 </AnimatePresence>

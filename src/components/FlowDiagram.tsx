@@ -164,7 +164,12 @@ export function FlowDiagram({
   )
 
   return (
-    <div className={cn('thin-scroll on-film overflow-x-auto', className)}>
+    <div
+      className={cn('thin-scroll on-film overflow-x-auto', className)}
+      tabIndex={0}
+      role="region"
+      aria-label="Architecture diagram"
+    >
       <svg
         ref={svgRef}
         viewBox={`0 0 ${width} ${height}`}

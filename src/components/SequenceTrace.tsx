@@ -83,7 +83,12 @@ export function SequenceTrace({
 
   return (
     <div className={cn('flex flex-col gap-3', className)}>
-      <div className="thin-scroll on-film overflow-x-auto">
+      <div
+        className="thin-scroll on-film overflow-x-auto"
+        tabIndex={0}
+        role="region"
+        aria-label="Sequence diagram"
+      >
         <svg
           viewBox={`0 0 ${W} ${height}`}
           className="block w-full min-w-[620px]"

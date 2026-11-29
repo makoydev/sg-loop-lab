@@ -523,7 +523,11 @@ export function ReviewWorkspace({
                 },
               ]}
             />
-            <div className="thin-scroll max-h-[19.5rem] overflow-y-auto rounded-xl border border-rule bg-paper-2/50 p-3.5">
+            <div
+              tabIndex={0}
+              role="region"
+              aria-label={side === 'pr' ? 'Pull request description' : 'Documentation'}
+              className="thin-scroll max-h-[19.5rem] overflow-y-auto rounded-xl border border-rule bg-paper-2/50 p-3.5">
               {side === 'pr' ? <Description pr={pr} /> : <Docs pr={pr} />}
             </div>
           </div>

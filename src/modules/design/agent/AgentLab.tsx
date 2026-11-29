@@ -89,7 +89,12 @@ function DimensionTable({ evaluation }: { evaluation: Evaluation }) {
   return (
     <div>
       <Kicker>The four dimensions, as engineering</Kicker>
-      <div className="thin-scroll mt-3 overflow-x-auto">
+      <div
+        className="thin-scroll mt-3 overflow-x-auto"
+        tabIndex={0}
+        role="region"
+        aria-label="The four IMDA dimensions and your design"
+      >
         <table className="w-full border-collapse text-left md:min-w-[640px]">
           <thead className="max-md:sr-only">
             <tr className="border-b border-rule-2">

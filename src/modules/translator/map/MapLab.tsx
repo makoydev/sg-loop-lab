@@ -62,7 +62,7 @@ function FlipCard({ phrase, face, onFlip }: { phrase: Phrase; face: Face; onFlip
           }}
           aria-hidden={face !== 'eng'}
         >
-          <span className="kicker text-white/75">What an engineering panel hears</span>
+          <span className="kicker text-white/90">What an engineering panel hears</span>
           <span className="display mt-2 block text-[clamp(1.3rem,2.7vw,1.8rem)] leading-[1.12] font-[540]">
             {phrase.eng}
           </span>
@@ -227,7 +227,12 @@ function CpmaiMap() {
         </p>
       </div>
 
-      <div className="overflow-x-auto px-5 pt-6 sm:px-6">
+      <div
+        className="overflow-x-auto px-5 pt-6 sm:px-6"
+        tabIndex={0}
+        role="region"
+        aria-label="The six CPMAI phases"
+      >
         <ol className="grid min-w-[46rem] grid-cols-6">
           {CPMAI_PHASES.map((p, i) => {
             const active = p.id === phase.id

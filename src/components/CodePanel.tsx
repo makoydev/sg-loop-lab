@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { cn, FILM_TONE, PAPER_TONE, type Tone } from '@/lib/cn'
 import { highlight, type Lang } from '@/lib/highlight'
 import type { Surface } from './ui'
@@ -24,6 +24,7 @@ export function CodePanel({
   code,
   lang = 'python',
   title,
+  label,
   right,
   activeLines,
   tones,
@@ -38,6 +39,8 @@ export function CodePanel({
   code: string
   lang?: Lang
   title?: ReactNode
+  /** Accessible name for the scroll region when the title is not plain text. */
+  label?: string
   right?: ReactNode
   /** 1-based line numbers currently "executing". The first one gets the sliding band. */
   activeLines?: number[]
@@ -70,6 +73,21 @@ export function CodePanel({
     }
   }, [primary, startLine])
 
+  // A panel whose code does not fit must be scrollable from the keyboard, so it
+  // becomes a focusable region. One that fits adds no tab stop.
+  const [overflows, setOverflows] = useState(false)
+  useEffect(() => {
+    const el = scrollRef.current
+    if (!el) return
+    const measure = () =>
+      setOverflows(el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > el.clientHeight + 1)
+    measure()
+    const observer = new ResizeObserver(measure)
+    observer.observe(el)
+    if (el.firstElementChild) observer.observe(el.firstElementChild)
+    return () => observer.disconnect()
+  }, [])
+
   const bandColor = film ? 'var(--color-trace)' : 'var(--color-ink)'
 
   return (
@@ -97,6 +115,9 @@ export function CodePanel({
       )}
       <div
         ref={scrollRef}
+        tabIndex={overflows ? 0 : undefined}
+        role={overflows ? 'region' : undefined}
+        aria-label={overflows ? (label ?? (typeof title === 'string' ? `Code: ${title}` : 'Code')) : undefined}
         className={cn('thin-scroll overflow-auto', film && 'on-film')}
         style={maxHeight ? { maxHeight } : undefined}
       >
@@ -165,7 +186,7 @@ export function CodePanel({
                 <span
                   className={cn(
                     'w-7 shrink-0 pr-3 text-right select-none',
-                    film ? 'text-film-muted/70' : 'text-ink-3/70',
+                    film ? 'text-film-muted' : 'text-ink-3',
                     isActive && (film ? 'text-trace' : 'text-ink'),
                   )}
                   aria-hidden

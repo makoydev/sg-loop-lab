@@ -658,6 +658,7 @@ export function Simulation({
                         surface="paper"
                         lang="python"
                         code={shapeSnippet(shape, cents)}
+                        label={`Code: ${SHAPE_META[shape].name}`}
                         maxHeight={206}
                         className="mt-auto"
                       />
@@ -755,6 +756,7 @@ export function Simulation({
                       surface="paper"
                       lang="python"
                       code={QUOTA_SNIPPET.counter}
+                      label="Code: count inside the function"
                       className="mt-auto"
                     />
                   </ChoiceCard>
@@ -771,6 +773,7 @@ export function Simulation({
                       surface="paper"
                       lang="python"
                       code={QUOTA_SNIPPET.argument}
+                      label="Code: take the count as an argument"
                       className="mt-auto"
                     />
                   </ChoiceCard>

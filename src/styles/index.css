@@ -32,16 +32,16 @@
   --color-rule-2: #c2bba8;
 
   /* lines (one per lab) */
-  --color-line-red: #d23f2b;
-  --color-line-green: #178a5c;
+  --color-line-red: #cc3d2a;
+  --color-line-green: #147b52;
   --color-line-purple: #7650c0;
-  --color-line-orange: #c97a10;
-  --color-line-blue: #1c6bc4;
+  --color-line-orange: #9b5e0c;
+  --color-line-blue: #1a5fae;
 
   /* semantic, on paper */
-  --color-ok: #17794f;
-  --color-warn: #9a6207;
-  --color-bad: #c2362b;
+  --color-ok: #146b46;
+  --color-warn: #885606;
+  --color-bad: #b63328;
   --color-ok-wash: #dcefe3;
   --color-warn-wash: #f6e8c8;
   --color-bad-wash: #f7dcd6;
@@ -322,7 +322,7 @@
   .code-film {
     --tok-kw: #b7a0ff;
     --tok-str: #9be7b4;
-    --tok-com: #647a90;
+    --tok-com: #7a90a6;
     --tok-num: #ffc95c;
     --tok-fn: #6fe3f2;
     --tok-type: #ffa98f;
@@ -334,7 +334,7 @@
   .code-paper {
     --tok-kw: #7650c0;
     --tok-str: #17794f;
-    --tok-com: #8a8880;
+    --tok-com: #6b6962;
     --tok-num: #a35a05;
     --tok-fn: #1c6bc4;
     --tok-type: #b0442f;
