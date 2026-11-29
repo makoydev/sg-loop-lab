@@ -5,6 +5,7 @@ import { HintLadder } from '@/components/HintLadder'
 import { Takeaway } from '@/components/Takeaway'
 import { Button, Kicker } from '@/components/ui'
 import { cn } from '@/lib/cn'
+import { HScroll } from '@/components/HScroll'
 import { FEAT, IMDA, MAS, PDPA } from '@/lib/facts'
 import { IncidentReplay } from './IncidentReplay'
 import {
@@ -89,12 +90,7 @@ function DimensionTable({ evaluation }: { evaluation: Evaluation }) {
   return (
     <div>
       <Kicker>The four dimensions, as engineering</Kicker>
-      <div
-        className="thin-scroll mt-3 overflow-x-auto"
-        tabIndex={0}
-        role="region"
-        aria-label="The four IMDA dimensions and your design"
-      >
+      <HScroll label="The four IMDA dimensions and your design" className="mt-3">
         <table className="w-full border-collapse text-left md:min-w-[640px]">
           <thead className="max-md:sr-only">
             <tr className="border-b border-rule-2">
@@ -175,7 +171,7 @@ function DimensionTable({ evaluation }: { evaluation: Evaluation }) {
             })}
           </tbody>
         </table>
-      </div>
+      </HScroll>
       <p className="mt-3 max-w-3xl text-[12.5px] leading-relaxed text-ink-3">
         {IMDA.status} Which control serves which dimension, and the scores, are this app’s reading
         of it. In the room, quote <SourceLink href={IMDA.url}>the framework PDF</SourceLink>, not

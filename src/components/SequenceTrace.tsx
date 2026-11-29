@@ -1,6 +1,7 @@
 import { motion } from 'motion/react'
 import { useId, useMemo } from 'react'
 import { cn, FILM_TONE, type Tone } from '@/lib/cn'
+import { HScroll } from './HScroll'
 
 /*
  * A step-driven sequence diagram on film: vertical lifelines for each actor,
@@ -83,12 +84,7 @@ export function SequenceTrace({
 
   return (
     <div className={cn('flex flex-col gap-3', className)}>
-      <div
-        className="thin-scroll on-film overflow-x-auto"
-        tabIndex={0}
-        role="region"
-        aria-label="Sequence diagram"
-      >
+      <HScroll label="Sequence diagram" surface="film">
         <svg
           viewBox={`0 0 ${W} ${height}`}
           className="block w-full min-w-[620px]"
@@ -258,7 +254,7 @@ export function SequenceTrace({
             )
           })}
         </svg>
-      </div>
+      </HScroll>
 
       {stateKeys.length > 0 && (
         <div className="flex flex-wrap gap-1.5" aria-label="State after this step">

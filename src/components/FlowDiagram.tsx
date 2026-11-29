@@ -1,6 +1,7 @@
 import { useReducedMotion } from 'motion/react'
 import { useEffect, useId, useMemo, useRef } from 'react'
-import { clamp, cn, FILM_TONE, type Tone } from '@/lib/cn'
+import { clamp, FILM_TONE, type Tone } from '@/lib/cn'
+import { HScroll } from './HScroll'
 
 /*
  * A live architecture diagram on film. Nodes are components, edges are traffic.
@@ -164,12 +165,7 @@ export function FlowDiagram({
   )
 
   return (
-    <div
-      className={cn('thin-scroll on-film overflow-x-auto', className)}
-      tabIndex={0}
-      role="region"
-      aria-label="Architecture diagram"
-    >
+    <HScroll label="Architecture diagram" surface="film" className={className}>
       <svg
         ref={svgRef}
         viewBox={`0 0 ${width} ${height}`}
@@ -410,6 +406,6 @@ export function FlowDiagram({
           )
         })}
       </svg>
-    </div>
+    </HScroll>
   )
 }

@@ -101,12 +101,15 @@ export function CodePanel({
       {(title || right) && (
         <div
           className={cn(
-            'flex items-center justify-between gap-3 border-b px-3 py-2',
+            'flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 border-b px-3 py-2',
             film ? 'border-film-rule/80' : 'border-rule',
           )}
         >
           <span
-            className={cn('num truncate text-[12px]', film ? 'text-film-muted' : 'text-ink-3')}
+            className={cn(
+              'num min-w-0 flex-[1_1_13rem] truncate text-[12px]',
+              film ? 'text-film-muted' : 'text-ink-3',
+            )}
           >
             {title}
           </span>

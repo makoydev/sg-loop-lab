@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'motion/react'
 import { useState } from 'react'
 import { Callout, Card, Chip, Kicker } from '@/components/ui'
 import { cn } from '@/lib/cn'
+import { HScroll } from '@/components/HScroll'
 import { CPMAI_PHASES } from '@/lib/facts'
 import { Anatomy, SignalSwatch } from '../Anatomy'
 import {
@@ -227,12 +228,7 @@ function CpmaiMap() {
         </p>
       </div>
 
-      <div
-        className="overflow-x-auto px-5 pt-6 sm:px-6"
-        tabIndex={0}
-        role="region"
-        aria-label="The six CPMAI phases"
-      >
+      <HScroll label="The six CPMAI phases" className="px-5 pt-6 sm:px-6">
         <ol className="grid min-w-[46rem] grid-cols-6">
           {CPMAI_PHASES.map((p, i) => {
             const active = p.id === phase.id
@@ -289,7 +285,7 @@ function CpmaiMap() {
             model work only starts here
           </li>
         </ol>
-      </div>
+      </HScroll>
 
       <AnimatePresence mode="wait" initial={false}>
         <motion.div
