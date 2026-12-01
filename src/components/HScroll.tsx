@@ -17,11 +17,17 @@ const FADE = 36
 export function HScroll({
   label,
   surface = 'paper',
+  follow,
   className,
   children,
 }: {
   /** Accessible name for the region when it scrolls. */
   label: string
+  /**
+   * A horizontal span to keep in view, as fractions of the content width
+   * (0 to 1). When it changes and is out of view, the region scrolls to it.
+   */
+  follow?: readonly [number, number]
   surface?: Surface
   className?: string
   children: ReactNode
@@ -52,6 +58,25 @@ export function HScroll({
     if (el.firstElementChild) observer.observe(el.firstElementChild)
     return () => observer.disconnect()
   }, [measure])
+
+  const followFrom = follow?.[0]
+  const followTo = follow?.[1]
+  useEffect(() => {
+    const el = ref.current
+    if (!el || followFrom == null || followTo == null) return
+    if (el.scrollWidth <= el.clientWidth + 1) return
+    const from = followFrom * el.scrollWidth
+    const to = followTo * el.scrollWidth
+    const view = el.clientWidth
+    const visible = from >= el.scrollLeft + FADE / 2 && to <= el.scrollLeft + view - FADE / 2
+    if (visible) return
+    const target = to - from > view ? from - FADE : (from + to) / 2 - view / 2
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    el.scrollTo({
+      left: Math.max(0, Math.min(target, el.scrollWidth - view)),
+      behavior: reduce ? 'auto' : 'smooth',
+    })
+  }, [followFrom, followTo])
 
   const { overflows, atStart, atEnd } = state
   const left = overflows && !atStart

@@ -66,6 +66,15 @@ export function SequenceTrace({
   const height = HEAD_H + steps.length * ROW_H + 18
   const current = steps[Math.min(index, steps.length - 1)]
 
+  // On a narrow screen, keep the lanes of the current step in view.
+  const follow = useMemo(() => {
+    if (!current) return undefined
+    const a = laneX.get(current.from)
+    const b = laneX.get(current.to ?? current.from)
+    if (a == null || b == null) return undefined
+    return [(Math.min(a, b) - laneW / 2) / W, (Math.max(a, b) + laneW / 2) / W] as const
+  }, [current, laneX, laneW])
+
   // Running state: fold every step up to `index`, and note what just changed.
   const { state, changed } = useMemo(() => {
     const acc: Record<string, string | number> = { ...initialState }
@@ -84,7 +93,7 @@ export function SequenceTrace({
 
   return (
     <div className={cn('flex flex-col gap-3', className)}>
-      <HScroll label="Sequence diagram" surface="film">
+      <HScroll label="Sequence diagram" surface="film" follow={follow}>
         <svg
           viewBox={`0 0 ${W} ${height}`}
           className="block w-full min-w-[620px]"
