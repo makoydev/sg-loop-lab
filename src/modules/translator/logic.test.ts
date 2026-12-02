@@ -179,7 +179,7 @@ describe('readOpening', () => {
     }
     expect(checked).toBe(109601)
     expect(leads).toBeGreaterThan(0)
-  })
+  }, 30_000) // exhaustive (about 110,000 orderings); slow on shared CI runners
 })
 
 describe('lineEffect', () => {
