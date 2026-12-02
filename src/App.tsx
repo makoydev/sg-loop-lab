@@ -90,7 +90,7 @@ function Station({
 function TopBar({ activeId }: { activeId?: string }) {
   const { progress } = useProgress()
   return (
-    <header className="sticky top-0 z-40 border-b border-rule bg-paper/85 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-rule bg-paper/85 backdrop-blur-md print:hidden">
       <div className="mx-auto flex h-14 max-w-[1180px] items-center gap-3 px-4 sm:px-6">
         <a href={to('/')} className="flex shrink-0 items-center gap-2" aria-label="Loop Lab home">
           <LoopMark className="size-7" />
@@ -128,7 +128,7 @@ function Footer() {
   const { progress, reset } = useProgress()
   const hasProgress = Object.keys(progress).length > 0
   return (
-    <footer className="border-t border-rule bg-paper/70">
+    <footer className="border-t border-rule bg-paper/70 print:hidden">
       <div className="mx-auto flex max-w-[1180px] flex-col gap-4 px-4 py-8 text-[13px] text-ink-3 sm:flex-row sm:items-start sm:justify-between sm:px-6">
         <p className="max-w-xl leading-relaxed">
           Loop Lab runs entirely in your browser. There is no account and no backend, and your
@@ -213,7 +213,7 @@ export default function App() {
     <MotionConfig reducedMotion="user">
       <div className="flex min-h-dvh flex-col" style={lineStyle(color)}>
         <TopBar activeId={lab?.id} />
-        <main className="mx-auto w-full max-w-[1180px] flex-1 px-4 pt-8 pb-24 sm:px-6 sm:pt-12">
+        <main className="mx-auto w-full max-w-[1180px] flex-1 px-4 pt-8 pb-24 sm:px-6 sm:pt-12 print:max-w-none print:p-0">
           <Suspense fallback={<Loading />}>{page}</Suspense>
         </main>
         <Footer />
