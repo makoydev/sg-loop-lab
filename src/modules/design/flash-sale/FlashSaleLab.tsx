@@ -24,6 +24,9 @@ import {
 } from './logic'
 import { Pushbacks } from './PushbackXRay'
 import { Sandbox, type LastChange } from './Sandbox'
+import { reviewFor } from '@/lib/review'
+
+const SAY = reviewFor('design/flash-sale')
 
 const MISSION: Scenario = { buyers: MISSION_BUYERS, faults: NO_FAULTS }
 
@@ -168,7 +171,7 @@ export default function FlashSaleLab() {
         xray={<Pushbacks design={design} buyers={buyers} />}
         takeaway={
           <Takeaway
-            headline="You cannot out-scale 600,000 people who all want the same 5,000 rows. You can only decide where they hear no."
+            headline={SAY.headline}
             points={[
               {
                 title: 'Draw the funnel before you draw the boxes',
@@ -228,13 +231,8 @@ export default function FlashSaleLab() {
               { label: 'Per order, funnel', value: perOrder(reference.funnel.costPerOrder) },
               { label: 'Per order, brute force', value: perOrder(reference.brute.costPerOrder) },
             ]}
-            traps={[
-              'Listing load balancer, service, cache and database before saying what is scarce.',
-              'Answering scale with “add autoscaling”. It reacts in a minute; the spike is over in ten seconds.',
-              'Reaching for a distributed lock when one atomic statement decides the same thing.',
-              'Treating a client timeout as if the order had been rolled back.',
-            ]}
-            sayIt="The scarce thing is 5,000 rows, so I will build a funnel: the page from a CDN, a waiting room that admits only what the stack can take, one atomic decrement to decide who gets a unit, and a queue so the database is written at its own pace. Then I will tell you what that costs per order, and the four alerts that tell me it is failing."
+            traps={SAY.traps}
+            sayIt={SAY.sayIt}
           >
             <Kicker>What you would alert on</Kicker>
             <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">

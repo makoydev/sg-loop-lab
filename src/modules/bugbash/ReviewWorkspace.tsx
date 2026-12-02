@@ -29,7 +29,7 @@ import {
   type Flag,
   type ReviewResult,
 } from './logic'
-import { Rich } from './Rich'
+import { Rich } from '@/components/Rich'
 import { Snippet } from './Snippet'
 import type { PullRequest, Severity } from './types'
 

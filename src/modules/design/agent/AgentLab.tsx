@@ -19,6 +19,9 @@ import {
   type Evaluation,
 } from './logic'
 import { Sandbox } from './Sandbox'
+import { reviewFor } from '@/lib/review'
+
+const SAY = reviewFor('design/agent')
 
 /* ── the vocabulary card beside the prompt ────────────────────────────── */
 
@@ -243,7 +246,7 @@ export default function AgentLab() {
         xray={<IncidentReplay design={design} evaluation={evaluation} onChange={setDesign} />}
         takeaway={
           <Takeaway
-            headline="Decide what the agent may do alone, enforce it in code outside the model, and governance becomes a description of your architecture."
+            headline={SAY.headline}
             points={[
               {
                 title: 'Put the limits outside the model',
@@ -314,13 +317,8 @@ export default function AgentLab() {
                 value: `${Math.round(reference.metrics.autonomyShare * 100)}%`,
               },
             ]}
-            traps={[
-              'Opening with the frameworks. Lead with the mechanism, then name the dimension it serves.',
-              'Calling guardrails the control for money movement. They are probabilistic. The limit has to be deterministic.',
-              'Saying a human approves everything without doing the arithmetic on the queue.',
-              'Describing either document as law, or quoting this app instead of the source.',
-            ]}
-            sayIt={`I'd treat autonomy as a budget. Under ${money(REFERENCE.cap)} the agent pays on its own, because a gateway outside the model checks the fee against the customer's record and enforces that number. Above it a named reviewer decides, and I've sized the cap so they can read what they approve. That is also my answer to the risk committee: it bounds the risk upfront, keeps a person accountable, puts the controls in code, and tells the customer what they are talking to.`}
+            traps={SAY.traps}
+            sayIt={SAY.sayIt}
           >
             <div className="flex flex-col gap-6">
               <DimensionTable evaluation={evaluation} />

@@ -29,6 +29,9 @@ import {
   type LineRole,
   type OpeningReading,
 } from '../logic'
+import { reviewFor } from '@/lib/review'
+
+const SAY = reviewFor('translator/opening')
 
 const TIME_SCALE = 120
 
@@ -523,7 +526,7 @@ export default function OpeningLab() {
         xray={<XRay order={order} />}
         takeaway={
           <Takeaway
-            headline="Order is the message. Say what you built before you say what you hold."
+            headline={SAY.headline}
             points={[
               {
                 title: 'The first line sets the frame for every line after it',
@@ -575,12 +578,8 @@ export default function OpeningLab() {
               { label: 'Numbers in the first line', value: 'at least 1' },
               { label: 'Last line', value: 'the ask' },
             ]}
-            traps={[
-              'Reciting the CV top to bottom: it lists credentials first, so you do too.',
-              '“Stakeholder management” as a claim. Show it through a migration you led instead.',
-              'Running long. Past ninety seconds the panel stops listening and starts waiting.',
-            ]}
-            sayIt="I hold a PMP and I am finishing CPMAI. In practice that means I plan a risky change the way I would plan a drill: staged, reversible, with a number that tells us to stop."
+            traps={SAY.traps}
+            sayIt={SAY.sayIt}
           >
             <Kicker>The shape, whatever your own lines turn out to be</Kicker>
             <ol className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-7">

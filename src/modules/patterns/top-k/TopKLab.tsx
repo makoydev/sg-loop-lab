@@ -22,6 +22,9 @@ import {
   type Item,
   type Round,
 } from './logic'
+import { reviewFor } from '@/lib/review'
+
+const SAY = reviewFor('patterns/top-k')
 
 const NAIVE = `class Board:
     def add(self, amount):
@@ -668,7 +671,7 @@ export default function TopKLab() {
         xray={<XRay />}
         takeaway={
           <Takeaway
-            headline="Top-K is a gate, not a sort. Keep K values, and know only which of them is the smallest."
+            headline={SAY.headline}
             points={[
               {
                 title: 'Say the inversion out loud',
@@ -721,13 +724,8 @@ export default function TopKLab() {
               { label: 'Children of index i', value: '2i + 1, 2i + 2' },
               { label: 'Parent of index i', value: '(i − 1) // 2' },
             ]}
-            traps={[
-              'A max-heap of everything: correct, and O(N) memory.',
-              'Re-sorting the K kept values on every insert.',
-              'Swapping with the larger child while sinking. It breaks the heap one level down.',
-              'Not deciding what a tie with the gate means before you code it.',
-            ]}
-            sayIt="I'll keep a min-heap of size K. Its root is the weakest value still on the board, so each new item costs one comparison to reject and log K to admit. That is N log K time and K memory, and it never needs the whole stream."
+            traps={SAY.traps}
+            sayIt={SAY.sayIt}
           />
         }
       />

@@ -32,6 +32,9 @@ import {
   type SegmentId,
   type VariantKind,
 } from '../logic'
+import { reviewFor } from '@/lib/review'
+
+const SAY = reviewFor('translator/mixer')
 
 /** For one question: which variant id is chosen for each segment. */
 export type Answer = Partial<Record<SegmentId, string>>
@@ -610,7 +613,7 @@ export default function MixerLab() {
         xray={<XRay question={question} answer={picks[question.id]} onQuestion={setActiveId} />}
         takeaway={
           <Takeaway
-            headline="A senior answer is a decision, the mechanism that made it safe, a number, and what it cost."
+            headline={SAY.headline}
             points={[
               {
                 title: 'Lead with the build, then the judgement',
@@ -660,12 +663,8 @@ export default function MixerLab() {
               { label: 'Subject of the verbs', value: '“I”, then “we”' },
               { label: 'Buzzwords', value: 'zero' },
             ]}
-            traps={[
-              'Process artefacts as the subject of the sentence: the register, the committee, the plan.',
-              'Altitude without mechanism. It sounds senior and cannot be probed, so it scores nothing.',
-              'A result with no cost attached, or a lesson that is a document rather than a habit.',
-            ]}
-            sayIt="I decided X. The mechanism was Y. It moved the number from A to B, and it cost us C. Next time I would do D earlier."
+            traps={SAY.traps}
+            sayIt={SAY.sayIt}
           >
             <Kicker>The shape, in the order you say it</Kicker>
             <ol className="mt-3 grid gap-2 sm:grid-cols-5">

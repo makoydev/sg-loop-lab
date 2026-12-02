@@ -8,7 +8,7 @@ import { to } from '@/lib/router'
 import { BugXRay } from './BugXRay'
 import type { ReviewResult } from './logic'
 import { ReviewWorkspace } from './ReviewWorkspace'
-import { Rich } from './Rich'
+import { Rich } from '@/components/Rich'
 import type { PullRequest } from './types'
 
 /** The order of questions that finds behavioural bugs, whatever the code. */

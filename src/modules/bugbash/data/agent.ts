@@ -1,3 +1,4 @@
+import { reviewFor } from '@/lib/review'
 import type { PullRequest } from '../types'
 import { at, parseDiff, src } from './locate'
 
@@ -167,6 +168,8 @@ const RETRY_FIX = parseDiff(`
           except payments.Timeout:
               time.sleep(2**attempt)
 `)
+
+const R = reviewFor('bugbash/agent')
 
 export const agent: PullRequest = {
   id: 'agent',
@@ -884,8 +887,7 @@ def refund(
     },
   ],
   takeaway: {
-    headline:
-      'The model is a component that can be talked into things. Put every guarantee somewhere it cannot be talked out of.',
+    headline: R.headline,
     points: [
       {
         title: 'Follow the trust, not the text',
@@ -910,13 +912,8 @@ def refund(
       { label: 'Where the PR enforced it', value: 'a sentence' },
       { label: 'Where the fix enforces it', value: 'code' },
     ],
-    traps: [
-      'Accepting a longer system prompt as a security fix.',
-      'Reviewing the agent loop and skipping the retriever.',
-      'Calling a retry loop "error handling" without asking what it repeats.',
-    ],
-    sayIt:
-      'I treat everything the model reads as untrusted and everything it emits as a request. So I want to see where that request is authorised in code: whose order, how much, and who approves above the cap.',
+    traps: R.traps,
+    sayIt: R.sayIt,
     seeAlso: {
       text: "Singapore's IMDA agentic AI framework, which is voluntary guidance, puts the same idea in governance language. Two of its four dimensions are to assess and bound the risks upfront, and to implement technical controls and processes.",
       label: 'Design the governed version in the System Design Sandbox',

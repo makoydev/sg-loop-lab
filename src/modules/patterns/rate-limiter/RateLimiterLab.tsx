@@ -26,6 +26,9 @@ import {
   type Frame,
 } from './logic'
 import { Timeline, type WindowOverlay } from './Timeline'
+import { reviewFor } from '@/lib/review'
+
+const SAY = reviewFor('patterns/rate-limiter')
 
 const CFG = DEFAULT_CONFIG
 const DURATION = 30
@@ -659,7 +662,7 @@ export default function RateLimiterLab() {
         xray={<XRay attempt={requests} />}
         takeaway={
           <Takeaway
-            headline="A rate limit is a promise about every window, not only the ones your clock happens to draw."
+            headline={SAY.headline}
             points={[
               {
                 title: 'Name the invariant before the data structure',
@@ -715,12 +718,8 @@ export default function RateLimiterLab() {
               { label: '1,000/min × 10M keys, log', value: '≈ 80 GB' },
               { label: 'Same, sliding counter', value: '≈ 0.2 GB' },
             ]}
-            traps={[
-              'Reaching for Redis before the single-node invariant is right.',
-              'Not asking whether rejected requests should count against the limit.',
-              'Comparing with < where <= is needed: the window quietly becomes W plus one tick.',
-            ]}
-            sayIt="I'll start from the invariant: the limiter must hold for any trailing window, not just aligned ones. The log gives me that exactly; if memory per key matters at our scale I'd trade to the two-counter approximation and tell you which way it errs."
+            traps={SAY.traps}
+            sayIt={SAY.sayIt}
           >
             <Kicker>The boundary burst, judged four ways</Kicker>
             <div className="mt-3 grid gap-2 sm:grid-cols-4">

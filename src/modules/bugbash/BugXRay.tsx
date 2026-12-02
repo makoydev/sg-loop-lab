@@ -9,7 +9,7 @@ import { cn, type Tone } from '@/lib/cn'
 import { usePlayback } from '@/lib/usePlayback'
 import { describeLocation, type ReviewResult } from './logic'
 import { PromptLab } from './PromptLab'
-import { Rich } from './Rich'
+import { Rich } from '@/components/Rich'
 import type { PullRequest, Severity } from './types'
 
 /*

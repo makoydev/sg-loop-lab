@@ -19,6 +19,9 @@ import {
 } from './logic'
 import { RaceXRay, type LastRun } from './RaceXRay'
 import { Scheduler, type Broken } from './Scheduler'
+import { reviewFor } from '@/lib/review'
+
+const SAY = reviewFor('patterns/race')
 
 const NO_ATTEMPTS: Record<Strategy, number> = { naive: 0, atomic: 0, lock: 0, fencing: 0 }
 
@@ -131,7 +134,7 @@ export default function RaceLab() {
         xray={<RaceXRay initialStrategy={strategy} lastRun={lastRun} />}
         takeaway={
           <Takeaway
-            headline="The bug is not a missing lock. It is the gap between checking and acting."
+            headline={SAY.headline}
             points={[
               {
                 title: 'Close the gap at the source of truth',
@@ -189,13 +192,8 @@ export default function RaceLab() {
               { label: 'Fenced reads and writes', value: `${counts.fencing}` },
               { label: 'Fenced writes only', value: `${counts.writeOnly}` },
             ]}
-            traps={[
-              'Saying “add a lock” and stopping. The follow-up is always: what if the holder pauses?',
-              'Releasing with a bare DEL. If your lock expired, you just deleted someone else’s.',
-              'Trusting that stock never went negative. Two stale writes both set it to 0.',
-              'Describing the race in general terms instead of naming the interleaving, step by step.',
-            ]}
-            sayIt="This is a check-then-act race: both workers can read 1 before either writes. I'd remove the gap with a single conditional update and check the rows affected. If I need a distributed lock for something the database can't express, I'd treat it as a lease and have storage reject stale fencing tokens, because a paused holder cannot know its lease expired."
+            traps={SAY.traps}
+            sayIt={SAY.sayIt}
           >
             <Kicker>Four strategies, every schedule explored</Kicker>
             <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">

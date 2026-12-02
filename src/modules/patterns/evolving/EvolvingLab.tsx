@@ -17,6 +17,9 @@ import {
   type Timeline,
 } from './logic'
 import { Simulation } from './Simulation'
+import { reviewFor } from '@/lib/review'
+
+const SAY = reviewFor('patterns/evolving')
 
 const WATCHED = [
   'Not whether Part 1 works. Whether Part 2 is cheap.',
@@ -100,7 +103,7 @@ export default function EvolvingLab() {
         xray={<EvolvingXRay lastRun={lastRun} />}
         takeaway={
           <Takeaway
-            headline="Part 1 is not graded on Part 1. It is graded on what Part 2 costs you."
+            headline={SAY.headline}
             points={[
               {
                 title: 'Design for the next requirement, not this one',
@@ -160,13 +163,8 @@ export default function EvolvingLab() {
               },
             ]}
             facts={paths.map((p) => ({ label: p.name, value: outcome(p.timeline) }))}
-            traps={[
-              'Going silent to type faster when the requirement changes.',
-              'Defending the Part 1 design instead of changing it.',
-              'Floats for money.',
-              'Building for requirements nobody has stated.',
-            ]}
-            sayIt="Before I write this: are amounts integer cents, and how should a fee round? I'll keep the fees in a table with one small function over it, so if the pricing rules change I'm editing data, not control flow."
+            traps={SAY.traps}
+            sayIt={SAY.sayIt}
           >
             <Kicker>Same habits, four shapes</Kicker>
             <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">

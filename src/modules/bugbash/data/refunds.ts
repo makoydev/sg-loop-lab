@@ -1,3 +1,4 @@
+import { reviewFor } from '@/lib/review'
 import type { PullRequest } from '../types'
 import { at, parseDiff, src } from './locate'
 
@@ -140,6 +141,8 @@ const OPTION_FIX = parseDiff(`
 +     { idempotencyKey: \`\${req.merchantId}:\${key}\`, timeoutMs: 5000 },
     )
 `)
+
+const R = reviewFor('bugbash/refunds')
 
 export const refunds: PullRequest = {
   id: 'refunds',
@@ -890,8 +893,7 @@ type SetOptions = {
     },
   ],
   takeaway: {
-    headline:
-      'The assistant wrote code that describes idempotency. Your job was to check whether anything enforces it.',
+    headline: R.headline,
     points: [
       {
         title: 'Read the side effects before the syntax',
@@ -916,12 +918,7 @@ type SetOptions = {
       { label: 'Amounts under S$100 floored short', value: '≈ 6%' },
       { label: 'Smallest correct fix', value: '1 line' },
     ],
-    traps: [
-      'Approving because the tests pass. They send one request at a time.',
-      'Typing "fix the bug" and merging what comes back.',
-      'Spending your flags on style while the money path goes unread.',
-    ],
-    sayIt:
-      'Before I look at style I want to trace the money: where the key is read, where the refund is sent, where the key is written, and what a second request could do in between.',
+    traps: R.traps,
+    sayIt: R.sayIt,
   },
 }

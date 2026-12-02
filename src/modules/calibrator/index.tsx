@@ -504,6 +504,25 @@ function Directory() {
           )
         })}
       </div>
+      <a
+        href={to('/review')}
+        className="group mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 rounded-2xl border border-rule bg-paper-2/50 px-5 py-4 transition-colors duration-150 hover:border-ink sm:px-6"
+      >
+        <span className="min-w-0 flex-[1_1_18rem]">
+          <span className="block text-[15px] font-semibold text-ink">Interview tomorrow?</span>
+          <span className="mt-0.5 block text-[14px] leading-snug text-ink-2">
+            Every lab's line to say out loud, and its traps, on one page.
+          </span>
+        </span>
+        <span className="flex items-center gap-1.5 text-[13.5px] font-semibold text-ink">
+          Review them
+          <ArrowRight
+            size={15}
+            className="transition-transform duration-150 group-hover:translate-x-1"
+            aria-hidden
+          />
+        </span>
+      </a>
     </section>
   )
 }

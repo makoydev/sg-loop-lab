@@ -1,0 +1,232 @@
+import { ArrowRight, Eye, Lock, MessageSquare, TriangleAlert } from 'lucide-react'
+import { useState } from 'react'
+import { Rich } from '@/components/Rich'
+import { Button, Card, Chip, Kicker, Toggle } from '@/components/ui'
+import { LABS, lineStyle, type LabMeta } from '@/lib/lines'
+import { REVIEW, type ReviewEntry } from '@/lib/review'
+import { to } from '@/lib/router'
+import { useLocalStorage, useProgress, type ProgressMap } from '@/lib/storage'
+
+/*
+ * Every lab's last rung on one page, for the hour before an interview: the
+ * headline, the sentence to say out loud, and the traps. A lab you have not
+ * reached the Takeaway of stays folded, so the page never gives away an answer
+ * you have not tried for, unless you ask it to.
+ */
+
+function isUnlocked(progress: ProgressMap, ladder: string): boolean {
+  const p = progress[ladder]
+  return Boolean(p && (p.solved || p.rung >= 3))
+}
+
+function SayIt({
+  text,
+  hidden,
+  onReveal,
+}: {
+  text: string
+  hidden: boolean
+  onReveal: () => void
+}) {
+  return (
+    <div className="flex gap-3.5 bg-ink px-5 py-4 text-paper sm:px-6">
+      <MessageSquare size={17} className="mt-1 shrink-0 text-trace" aria-hidden />
+      <div className="min-w-0 flex-1">
+        <div className="kicker text-trace">Say it out loud</div>
+        {hidden ? (
+          <button
+            type="button"
+            onClick={onReveal}
+            className="mt-2 flex w-full items-center gap-2 rounded-lg border border-dashed border-paper/30 px-3 py-2.5 text-left text-[14px] text-paper/85 transition-colors duration-150 hover:border-paper/60 hover:text-paper"
+          >
+            <Eye size={15} className="shrink-0" aria-hidden />
+            Say your version first, then show the line
+          </button>
+        ) : (
+          <p className="display mt-1.5 text-[16.5px] leading-snug font-[420] italic">{text}</p>
+        )}
+      </div>
+    </div>
+  )
+}
+
+function EntryCard({
+  entry,
+  locked,
+  testing,
+  onUnlock,
+}: {
+  entry: ReviewEntry
+  locked: boolean
+  testing: boolean
+  onUnlock: () => void
+}) {
+  const [shown, setShown] = useState(false)
+
+  const header = (
+    <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
+      <h3 className="kicker text-line">{entry.scenario}</h3>
+      <a
+        href={to(`/${entry.ladder}`)}
+        className="group inline-flex items-center gap-1 text-[13px] font-medium text-ink-2 hover:text-ink"
+      >
+        Open in the lab
+        <ArrowRight
+          size={13}
+          className="transition-transform duration-150 group-hover:translate-x-0.5"
+          aria-hidden
+        />
+      </a>
+    </div>
+  )
+
+  if (locked) {
+    return (
+      <Card className="flex flex-col gap-3 border-dashed px-5 py-4 shadow-none sm:px-6">
+        {header}
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <p className="flex min-w-0 flex-[1_1_16rem] items-start gap-2 text-[14px] leading-snug text-ink-2">
+            <Lock size={14} className="mt-0.5 shrink-0 text-ink-3" aria-hidden />
+            Folded until you reach this lab's Takeaway, so you try it cold first.
+          </p>
+          <Button variant="outline" size="sm" onClick={onUnlock}>
+            Show it anyway
+          </Button>
+        </div>
+      </Card>
+    )
+  }
+
+  return (
+    <Card className="overflow-hidden">
+      <div className="flex flex-col gap-2.5 px-5 pt-4 pb-4 sm:px-6">
+        {header}
+        <p className="display text-[clamp(1.1rem,2vw,1.3rem)] leading-[1.25] font-[540] text-ink">
+          {entry.headline}
+        </p>
+      </div>
+      <SayIt text={entry.sayIt} hidden={testing && !shown} onReveal={() => setShown(true)} />
+      <div className="px-5 py-4 sm:px-6">
+        <Kicker className="flex items-center gap-1.5 text-bad">
+          <TriangleAlert size={12} aria-hidden /> Where the signal is lost
+        </Kicker>
+        <ul className="mt-2 grid gap-x-6 gap-y-2 md:grid-cols-2">
+          {entry.traps.map((trap) => (
+            <li
+              key={trap}
+              className="border-l-2 border-bad/40 pl-3 text-[13.5px] leading-snug text-ink-2"
+            >
+              <Rich text={trap} />
+            </li>
+          ))}
+        </ul>
+      </div>
+    </Card>
+  )
+}
+
+function LabGroup({
+  lab,
+  entries,
+  progress,
+  testing,
+  revealed,
+  onReveal,
+}: {
+  lab: LabMeta
+  entries: ReviewEntry[]
+  progress: ProgressMap
+  testing: boolean
+  revealed: Set<string>
+  onReveal: (ladder: string) => void
+}) {
+  return (
+    <section style={lineStyle(lab.color)} aria-labelledby={`review-${lab.id}`}>
+      <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+        <span className="num rounded-md bg-line px-1.5 py-0.5 text-[11px] font-semibold tracking-wider text-white">
+          {lab.code}
+        </span>
+        <h2 id={`review-${lab.id}`} className="text-[22px] leading-tight font-[560]">
+          {lab.name}
+        </h2>
+        <span className="text-[13.5px] text-ink-3">{lab.round}</span>
+      </div>
+      <ol className="mt-4 flex flex-col gap-4">
+        {entries.map((entry) => (
+          <li key={entry.ladder}>
+            <EntryCard
+              entry={entry}
+              locked={!isUnlocked(progress, entry.ladder) && !revealed.has(entry.ladder)}
+              testing={testing}
+              onUnlock={() => onReveal(entry.ladder)}
+            />
+          </li>
+        ))}
+      </ol>
+    </section>
+  )
+}
+
+export default function Review() {
+  const { progress } = useProgress()
+  const [testing, setTesting] = useLocalStorage('review-test', false)
+  const [revealed, setRevealed] = useState<Set<string>>(() => new Set())
+
+  const unlocked = REVIEW.filter((e) => isUnlocked(progress, e.ladder)).length
+  const folded = REVIEW.filter(
+    (e) => !isUnlocked(progress, e.ladder) && !revealed.has(e.ladder),
+  ).length
+
+  const reveal = (ladder: string) => setRevealed((prev) => new Set(prev).add(ladder))
+  const revealAll = () => setRevealed(new Set(REVIEW.map((e) => e.ladder)))
+
+  const groups = LABS.map((lab) => ({
+    lab,
+    entries: REVIEW.filter((e) => e.lab === lab.id),
+  })).filter((g) => g.entries.length > 0)
+
+  return (
+    <div style={lineStyle('var(--color-ink)')} className="flex flex-col gap-12">
+      <header className="max-w-3xl">
+        <Kicker>The night before</Kicker>
+        <h1 className="mt-3 text-[clamp(2rem,4.4vw,3.1rem)] leading-[1.04] font-[560]">
+          Say it out loud.
+        </h1>
+        <p className="mt-4 text-[17px] leading-relaxed text-ink-2">
+          Every lab ends with one sentence worth saying in the room. Here are all {REVIEW.length},
+          with the traps that lose the signal. Read each one aloud once. Hearing yourself say it is
+          what makes it come out under pressure.
+        </p>
+        <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+          <Chip tone={unlocked === REVIEW.length ? 'ok' : 'neutral'} className="self-start">
+            {unlocked} of {REVIEW.length} worked through
+          </Chip>
+          {folded > 0 && (
+            <Button variant="outline" size="sm" onClick={revealAll} className="self-start">
+              Unfold the {folded} you have not reached
+            </Button>
+          )}
+        </div>
+        <Toggle
+          checked={testing}
+          onChange={setTesting}
+          label="Test me"
+          hint="Hide each line until you have said your own version."
+          className="mt-4 max-w-md rounded-xl border border-rule bg-card px-3.5 py-2.5"
+        />
+      </header>
+
+      {groups.map(({ lab, entries }) => (
+        <LabGroup
+          key={lab.id}
+          lab={lab}
+          entries={entries}
+          progress={progress}
+          testing={testing}
+          revealed={revealed}
+          onReveal={reveal}
+        />
+      ))}
+    </div>
+  )
+}

@@ -11,6 +11,7 @@ const BugBash = lazy(() => import('@/modules/bugbash'))
 const Design = lazy(() => import('@/modules/design'))
 const Translator = lazy(() => import('@/modules/translator'))
 const Sources = lazy(() => import('@/modules/calibrator/Sources'))
+const Review = lazy(() => import('@/modules/review'))
 
 function LoopMark({ className }: { className?: string }) {
   return (
@@ -136,6 +137,12 @@ function Footer() {
         </p>
         <div className="flex shrink-0 items-center gap-5">
           <a
+            href={to('/review')}
+            className="font-medium text-ink-2 underline decoration-rule-2 underline-offset-4 hover:text-ink hover:decoration-ink"
+          >
+            Review
+          </a>
+          <a
             href={to('/sources')}
             className="font-medium text-ink-2 underline decoration-rule-2 underline-offset-4 hover:text-ink hover:decoration-ink"
           >
@@ -199,6 +206,7 @@ export default function App() {
   else if (head === 'design') page = <Design sub={sub} />
   else if (head === 'translator') page = <Translator sub={sub} />
   else if (head === 'sources') page = <Sources />
+  else if (head === 'review') page = <Review />
   else page = <NotFound />
 
   return (

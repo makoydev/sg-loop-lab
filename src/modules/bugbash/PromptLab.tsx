@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from 'motion/react'
 import { useState } from 'react'
 import { Card, Chip, Kicker } from '@/components/ui'
 import { cn, type Tone } from '@/lib/cn'
-import { Rich } from './Rich'
+import { Rich } from '@/components/Rich'
 import type { Bug, PromptKind, PromptVerdict } from './types'
 
 /*

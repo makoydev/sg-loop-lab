@@ -1,3 +1,4 @@
+import { reviewFor } from '@/lib/review'
 import type { PullRequest } from '../types'
 import { at, parseDiff, src } from './locate'
 
@@ -114,6 +115,8 @@ const FAILURE_FIX = parseDiff(`
 +     throw err
 +   }
 `)
+
+const R = reviewFor('bugbash/cache')
 
 export const cache: PullRequest = {
   id: 'cache',
@@ -780,8 +783,7 @@ query<T>(
     },
   ],
   takeaway: {
-    headline:
-      'A cache is a second source of truth that fails differently from the first. Review it at the moments the two disagree: on a miss, on an error, and at its size limit.',
+    headline: R.headline,
     points: [
       {
         title: 'Ask what happens between the miss and the set',
@@ -806,12 +808,7 @@ query<T>(
       { label: 'After single-flight', value: '1' },
       { label: 'Heap exhausted at peak', value: '≈ 80 min' },
     ],
-    traps: [
-      'Checking only the happy path of a cache: hit, miss, done.',
-      'Reading `return []` in a catch block as safe.',
-      'Fixing the leak with a timer and leaving the key alone.',
-    ],
-    sayIt:
-      'For any cache I ask three things: what happens when many callers miss at once, how many distinct keys can exist, and what gets stored when the source fails.',
+    traps: R.traps,
+    sayIt: R.sayIt,
   },
 }
