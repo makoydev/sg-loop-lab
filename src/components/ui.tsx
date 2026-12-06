@@ -5,6 +5,7 @@ import {
   type CSSProperties,
   type HTMLAttributes,
   type ReactNode,
+  type Ref,
 } from 'react'
 import { cn, FILM_TONE, type Tone } from '@/lib/cn'
 
@@ -39,6 +40,7 @@ const BUTTON_STYLE: Record<Surface, Record<ButtonVariant, string>> = {
 }
 
 export type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
+  ref?: Ref<HTMLButtonElement>
   variant?: ButtonVariant
   size?: ButtonSize
   surface?: Surface

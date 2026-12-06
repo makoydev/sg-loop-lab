@@ -20,6 +20,7 @@ import {
   ROLE_LABEL,
 } from '../content/opening'
 import { ImpressionGauge, NoteList, NoteMark } from '../Gauges'
+import { Rehearsal } from './Rehearsal'
 import {
   lineEffect,
   OPENING_BUDGET_SECONDS,
@@ -581,23 +582,28 @@ export default function OpeningLab() {
             traps={SAY.traps}
             sayIt={SAY.sayIt}
           >
-            <Kicker>The shape, whatever your own lines turn out to be</Kicker>
-            <ol className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-7">
-              {REFERENCE_ORDER.map((id, i) => {
-                const line = LINE_BY_ID[id]!
-                return (
-                  <li key={id} className="rounded-xl border border-rule bg-paper-2/60 px-3 py-2.5">
-                    <div className="num text-[11px] text-ink-3">
-                      {String(i + 1).padStart(2, '0')}
-                    </div>
-                    <div className="mt-0.5 text-[13px] leading-tight font-semibold text-ink">
-                      {ROLE_LABEL[line.role]}
-                    </div>
-                    <div className="mt-1 text-[12px] leading-snug text-ink-3">{line.label}</div>
-                  </li>
-                )
-              })}
-            </ol>
+            <div className="flex flex-col gap-8">
+              <div>
+                <Kicker>The shape, whatever your own lines turn out to be</Kicker>
+                <ol className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-7">
+                  {REFERENCE_ORDER.map((id, i) => {
+                    const line = LINE_BY_ID[id]!
+                    return (
+                      <li key={id} className="rounded-xl border border-rule bg-paper-2/60 px-3 py-2.5">
+                        <div className="num text-[11px] text-ink-3">
+                          {String(i + 1).padStart(2, '0')}
+                        </div>
+                        <div className="mt-0.5 text-[13px] leading-tight font-semibold text-ink">
+                          {ROLE_LABEL[line.role]}
+                        </div>
+                        <div className="mt-1 text-[12px] leading-snug text-ink-3">{line.label}</div>
+                      </li>
+                    )
+                  })}
+                </ol>
+              </div>
+              <Rehearsal order={order} />
+            </div>
           </Takeaway>
         }
       />

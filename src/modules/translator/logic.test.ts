@@ -4,6 +4,7 @@ import { CPMAI_MOVES, PHRASES } from './content/map'
 import { QUESTIONS, strongest } from './content/mixer'
 import { CV_ORDER, LINE_INFO, OPENING_LINES, REFERENCE_ORDER } from './content/opening'
 import {
+  summariseRehearsal,
   countWords,
   levelPosition,
   lineEffect,
@@ -487,5 +488,41 @@ describe('translation map', () => {
     expect(dataPhases.map((p) => p.title)).toEqual(['Data Understanding', 'Data Preparation'])
     const firstModel = CPMAI_PHASES.find((p) => p.title.startsWith('Model'))!
     for (const p of dataPhases) expect(p.n).toBeLessThan(firstModel.n)
+  })
+})
+
+describe('summariseRehearsal', () => {
+  it('times each line from the end of the one before', () => {
+    const r = summariseRehearsal([30, 45], [10, 30])
+    expect(r.splits.map((s) => s.actual)).toEqual([10, 20])
+    expect(r.splits.map((s) => s.planned)).toEqual([12, 18])
+    expect(r.seconds).toBe(30)
+    expect(r.wpm).toBe(150)
+  })
+
+  it('names the line during which the budget ran out', () => {
+    const r = summariseRehearsal([60, 60, 60], [40, 85, 120])
+    expect(r.overrunLine).toBe(2)
+    expect(r.verdict).toBe('over')
+  })
+
+  it('does not call exactly the budget an overrun', () => {
+    expect(summariseRehearsal([225], [90]).verdict).toBe('good')
+  })
+
+  it('flags a rushed pace before a short one', () => {
+    expect(summariseRehearsal([100], [30]).verdict).toBe('fast')
+    expect(summariseRehearsal([60], [30]).verdict).toBe('short')
+  })
+
+  it('never lets a line take negative time', () => {
+    const r = summariseRehearsal([10, 10], [20, 15])
+    expect(r.splits[1]?.actual).toBe(0)
+    expect(r.seconds).toBe(20)
+  })
+
+  it('handles a run that has not started', () => {
+    const r = summariseRehearsal([], [])
+    expect(r).toMatchObject({ seconds: 0, wpm: 0, overrunLine: null })
   })
 })

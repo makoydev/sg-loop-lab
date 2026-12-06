@@ -230,6 +230,63 @@ export function speakingSeconds(words: number, wpm = WORDS_PER_MINUTE): number {
   return (words / wpm) * 60
 }
 
+/* ── rehearsal: the opening said out loud ─────────────────────────────── */
+
+/** Faster than this, a panel taking notes starts to fall behind. */
+export const FAST_WPM = 185
+/** Shorter than this, there is room for one more proof. */
+export const SHORT_SECONDS = 45
+
+export type RehearsalVerdict = 'over' | 'fast' | 'short' | 'good'
+
+export type RehearsalSplit = {
+  /** Seconds the line was planned to take at a comfortable pace. */
+  planned: number
+  /** Seconds it actually took. */
+  actual: number
+}
+
+export type RehearsalSummary = {
+  seconds: number
+  words: number
+  /** Words per minute actually spoken. */
+  wpm: number
+  splits: RehearsalSplit[]
+  /** Index of the line being spoken when the clock passed the budget, if it did. */
+  overrunLine: number | null
+  verdict: RehearsalVerdict
+}
+
+/**
+ * Read back a timed run of the opening. `ends` holds, for each line spoken,
+ * the seconds from the start at which the speaker moved past it.
+ */
+export function summariseRehearsal(
+  words: number[],
+  ends: number[],
+  budget = 90,
+): RehearsalSummary {
+  const n = Math.min(words.length, ends.length)
+  const splits: RehearsalSplit[] = []
+  let overrunLine: number | null = null
+  let prev = 0
+  let spokenWords = 0
+  for (let i = 0; i < n; i++) {
+    const end = Math.max(prev, ends[i] ?? prev)
+    splits.push({ planned: speakingSeconds(words[i] ?? 0), actual: end - prev })
+    if (overrunLine === null && end > budget) overrunLine = i
+    spokenWords += words[i] ?? 0
+    prev = end
+  }
+  const seconds = prev
+  const wpm = seconds > 0 ? (spokenWords / seconds) * 60 : 0
+  let verdict: RehearsalVerdict = 'good'
+  if (overrunLine !== null) verdict = 'over'
+  else if (wpm > FAST_WPM) verdict = 'fast'
+  else if (seconds < SHORT_SECONDS) verdict = 'short'
+  return { seconds, words: spokenWords, wpm, splits, overrunLine, verdict }
+}
+
 /* ── the opening ──────────────────────────────────────────────────────── */
 
 /**
