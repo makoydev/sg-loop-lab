@@ -1,0 +1,45 @@
+# Improvement log
+
+One improvement per entry, newest first. Whoever (or whatever) makes the next
+change reads this first, picks from **Next candidates** or proposes something
+better, and adds an entry when done.
+
+## Rules for a change
+
+- One focused improvement per run. Small and finished beats big and half done.
+- `npm run check` must pass (type-check, oxlint with zero warnings, all tests, build).
+- Logic gets unit tests (`*.test.ts` next to it). UI must work at 390px wide
+  with no sideways page scroll, by keyboard, and with `prefers-reduced-motion`.
+- Keep the voice: plain British-leaning English, short sentences, no hype.
+  Facts about Singapore employers or regulators need a source in
+  `src/lib/facts.ts` and the Sources page, or must be worded as the app's own reading.
+- Hint-ladder text (headline, traps, say-it line) lives in `src/lib/review.ts`.
+- Never add a backend, account, analytics or tracking. Progress stays in
+  `localStorage` under the `loop-lab:` prefix.
+- Commit to `main` with a descriptive message. CI deploys to GitHub Pages.
+
+## Next candidates
+
+1. **Answer mixer: say it out loud.** After building an answer, speak it and
+   tick which of the four parts you actually said (decision, mechanism, number,
+   cost). Reuse the pattern in `src/modules/translator/opening/Rehearsal.tsx`.
+2. **Review page: mark lines as "said today".** A per-day checklist on
+   `#/review` stored in `localStorage`, reset each day.
+3. **Keyboard shortcuts for the hint ladder** (1–4 to switch rungs) with a
+   visible hint, without clashing with sliders or text inputs.
+4. **Week planner export**: download the calibrator's week plan as an `.ics`
+   file, generated in the browser.
+5. **Firefox and Safari pass**: check `mask-image` fades in `HScroll`, the
+   print layout, and `Reorder` drag on touch.
+
+## Done
+
+- 2026-12-06: Timed out-loud rehearsal in the opening lab's Takeaway
+  (`Rehearsal.tsx`, `summariseRehearsal`).
+- 2026-12-03: Print layout for the review page; longer timeout on the
+  exhaustive opening-order test for slow CI runners.
+- 2026-12-02: `#/review`, every lab's say-it line and traps on one page, with
+  folding for unreached labs and a "Test me" mode.
+- Earlier: sequence diagrams follow the current step on phones; `HScroll` for
+  wide content; accessibility pass (contrast, keyboard scrolling, headings);
+  phone layout fixes; CI, Pages and MIT licence; IMDA wording.
