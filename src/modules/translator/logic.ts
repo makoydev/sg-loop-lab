@@ -758,3 +758,43 @@ export function seededOrder<T>(items: readonly T[], seed: string): T[] {
   }
   return out
 }
+
+/* ── the answer, said out loud ─────────────────────────────────────────── */
+
+/** The five things a senior answer says, in the order it says them. */
+export type SpokenPart = 'decision' | 'mechanism' | 'number' | 'tradeoff' | 'next'
+
+export const SPOKEN_PARTS: SpokenPart[] = ['decision', 'mechanism', 'number', 'tradeoff', 'next']
+
+/** A leadership answer should land between one and two minutes. */
+export const ANSWER_MIN_SECONDS = 60
+export const ANSWER_MAX_SECONDS = 120
+
+export type SpokenPace = 'short' | 'ok' | 'long'
+
+export type SpokenReading = {
+  said: number
+  /** Parts not said, most important first. */
+  missing: SpokenPart[]
+  level: Level
+  /** Null when the answer was not timed. */
+  pace: SpokenPace | null
+}
+
+/**
+ * Read back an answer the candidate said out loud and then ticked off.
+ * Decision, mechanism and number are what make it senior; the trade-off and
+ * what changed afterwards are what make it staff-track.
+ */
+export function readSpoken(said: readonly SpokenPart[], seconds: number | null): SpokenReading {
+  const has = new Set(said)
+  const missing = SPOKEN_PARTS.filter((part) => !has.has(part))
+  const core = has.has('decision') && has.has('mechanism') && has.has('number')
+  const level: Level = missing.length === 0 ? 'staff' : core ? 'senior' : 'mid'
+  let pace: SpokenPace | null = null
+  if (seconds != null) {
+    pace =
+      seconds < ANSWER_MIN_SECONDS ? 'short' : seconds > ANSWER_MAX_SECONDS ? 'long' : 'ok'
+  }
+  return { said: SPOKEN_PARTS.length - missing.length, missing, level, pace }
+}

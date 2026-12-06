@@ -20,20 +20,22 @@ better, and adds an entry when done.
 
 ## Next candidates
 
-1. **Answer mixer: say it out loud.** After building an answer, speak it and
-   tick which of the four parts you actually said (decision, mechanism, number,
-   cost). Reuse the pattern in `src/modules/translator/opening/Rehearsal.tsx`.
-2. **Review page: mark lines as "said today".** A per-day checklist on
+1. **Review page: mark lines as "said today".** A per-day checklist on
    `#/review` stored in `localStorage`, reset each day.
-3. **Keyboard shortcuts for the hint ladder** (1–4 to switch rungs) with a
+2. **Keyboard shortcuts for the hint ladder** (1–4 to switch rungs) with a
    visible hint, without clashing with sliders or text inputs.
-4. **Week planner export**: download the calibrator's week plan as an `.ics`
+3. **Week planner export**: download the calibrator's week plan as an `.ics`
    file, generated in the browser.
-5. **Firefox and Safari pass**: check `mask-image` fades in `HScroll`, the
+4. **Firefox and Safari pass**: check `mask-image` fades in `HScroll`, the
    print layout, and `Reorder` drag on touch.
+5. **Link the review page to the out-loud drills.** On `#/review`, the
+   opening and mixer entries could link straight to their rehearsal panels.
 
 ## Done
 
+- 2026-12-07: Answer mixer "Now say it out loud" panel: time your own
+  answer, tick the five parts you said, get the level and the most important
+  missing part (`SpokenCheck.tsx`, `readSpoken`).
 - 2026-12-06: Timed out-loud rehearsal in the opening lab's Takeaway
   (`Rehearsal.tsx`, `summariseRehearsal`).
 - 2026-12-03: Print layout for the review page; longer timeout on the

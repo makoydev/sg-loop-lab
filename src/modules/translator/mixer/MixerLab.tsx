@@ -19,6 +19,7 @@ import {
   type Variant,
 } from '../content/mixer'
 import { LevelBar, NoteMark } from '../Gauges'
+import { SpokenCheck } from './SpokenCheck'
 import {
   countWords,
   LEVELS,
@@ -666,16 +667,26 @@ export default function MixerLab() {
             traps={SAY.traps}
             sayIt={SAY.sayIt}
           >
-            <Kicker>The shape, in the order you say it</Kicker>
-            <ol className="mt-3 grid gap-2 sm:grid-cols-5">
-              {SHAPE.map((step, i) => (
-                <li key={step.label} className="rounded-xl border border-rule bg-paper-2/60 px-3 py-2.5">
-                  <div className="num text-[11px] text-ink-3">{String(i + 1).padStart(2, '0')}</div>
-                  <div className="mt-0.5 text-[13.5px] font-semibold text-ink">{step.label}</div>
-                  <div className="mt-1 text-[12px] leading-snug text-ink-3">{step.body}</div>
-                </li>
-              ))}
-            </ol>
+            <div className="flex flex-col gap-8">
+              <div>
+                <Kicker>The shape, in the order you say it</Kicker>
+                <ol className="mt-3 grid gap-2 sm:grid-cols-5">
+                  {SHAPE.map((step, i) => (
+                    <li
+                      key={step.label}
+                      className="rounded-xl border border-rule bg-paper-2/60 px-3 py-2.5"
+                    >
+                      <div className="num text-[11px] text-ink-3">
+                        {String(i + 1).padStart(2, '0')}
+                      </div>
+                      <div className="mt-0.5 text-[13.5px] font-semibold text-ink">{step.label}</div>
+                      <div className="mt-1 text-[12px] leading-snug text-ink-3">{step.body}</div>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+              <SpokenCheck key={question.id} question={question} />
+            </div>
           </Takeaway>
         }
       />

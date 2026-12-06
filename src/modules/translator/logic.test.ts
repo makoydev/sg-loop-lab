@@ -4,6 +4,7 @@ import { CPMAI_MOVES, PHRASES } from './content/map'
 import { QUESTIONS, strongest } from './content/mixer'
 import { CV_ORDER, LINE_INFO, OPENING_LINES, REFERENCE_ORDER } from './content/opening'
 import {
+  readSpoken,
   summariseRehearsal,
   countWords,
   levelPosition,
@@ -524,5 +525,36 @@ describe('summariseRehearsal', () => {
   it('handles a run that has not started', () => {
     const r = summariseRehearsal([], [])
     expect(r).toMatchObject({ seconds: 0, wpm: 0, overrunLine: null })
+  })
+})
+
+describe('readSpoken', () => {
+  it('is staff-track only with all five parts', () => {
+    const all = ['decision', 'mechanism', 'number', 'tradeoff', 'next'] as const
+    expect(readSpoken(all, 90)).toMatchObject({ said: 5, missing: [], level: 'staff', pace: 'ok' })
+  })
+
+  it('is senior with a decision, a mechanism and a number', () => {
+    const r = readSpoken(['number', 'mechanism', 'decision'], null)
+    expect(r.level).toBe('senior')
+    expect(r.missing).toEqual(['tradeoff', 'next'])
+    expect(r.pace).toBeNull()
+  })
+
+  it('stays mid-level without a first-person decision, however much else is said', () => {
+    const r = readSpoken(['mechanism', 'number', 'tradeoff', 'next'], 100)
+    expect(r.level).toBe('mid')
+    expect(r.missing[0]).toBe('decision')
+  })
+
+  it('reads the pace against one to two minutes, inclusive', () => {
+    expect(readSpoken([], 59).pace).toBe('short')
+    expect(readSpoken([], 60).pace).toBe('ok')
+    expect(readSpoken([], 120).pace).toBe('ok')
+    expect(readSpoken([], 121).pace).toBe('long')
+  })
+
+  it('ignores a part ticked twice', () => {
+    expect(readSpoken(['decision', 'decision'], null).said).toBe(1)
   })
 })
