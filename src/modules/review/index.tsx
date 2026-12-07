@@ -1,4 +1,4 @@
-import { ArrowRight, Eye, Lock, MessageSquare, Printer, TriangleAlert } from 'lucide-react'
+import { ArrowRight, Check, Eye, Lock, MessageSquare, Printer, TriangleAlert } from 'lucide-react'
 import { useState } from 'react'
 import { Rich } from '@/components/Rich'
 import { Button, Card, Chip, Kicker, Toggle } from '@/components/ui'
@@ -7,6 +7,7 @@ import { LABS, lineStyle, type LabMeta } from '@/lib/lines'
 import { REVIEW, type ReviewEntry } from '@/lib/review'
 import { to } from '@/lib/router'
 import { useLocalStorage, useProgress, type ProgressMap } from '@/lib/storage'
+import { EMPTY_SAID, localDate, saidOn, toggleSaid, type SaidRecord } from './said'
 
 /*
  * Every lab's last rung on one page, for the hour before an interview: the
@@ -16,6 +17,9 @@ import { useLocalStorage, useProgress, type ProgressMap } from '@/lib/storage'
  *
  * It also prints compactly, to take along: only the unfolded labs,
  * every line visible (Test me is ignored on paper), and no screen controls.
+ *
+ * Each line can be marked as said today. The marks clear at local midnight,
+ * because the point is to say them again tomorrow.
  */
 
 function isUnlocked(progress: ProgressMap, ladder: string): boolean {
@@ -27,15 +31,19 @@ function SayIt({
   text,
   hidden,
   onReveal,
+  said,
+  onSaid,
 }: {
   text: string
   hidden: boolean
   onReveal: () => void
+  said: boolean
+  onSaid: () => void
 }) {
   return (
-    <div className="flex gap-3.5 bg-ink px-5 py-4 text-paper sm:px-6 print:border-l-[3px] print:border-ink print:bg-transparent print:py-0 print:pr-0 print:pl-3 print:text-ink">
+    <div className="flex flex-wrap gap-x-3.5 gap-y-3 bg-ink px-5 py-4 text-paper sm:px-6 print:border-l-[3px] print:border-ink print:bg-transparent print:py-0 print:pr-0 print:pl-3 print:text-ink">
       <MessageSquare size={17} className="mt-1 shrink-0 text-trace print:hidden" aria-hidden />
-      <div className="min-w-0 flex-1">
+      <div className="min-w-0 flex-[1_1_15rem]">
         <div className="kicker text-trace print:hidden">Say it out loud</div>
         {hidden && (
           <button
@@ -56,6 +64,20 @@ function SayIt({
           {text}
         </p>
       </div>
+      <button
+        type="button"
+        aria-pressed={said}
+        onClick={onSaid}
+        className={cn(
+          'ml-[31px] flex h-8 shrink-0 items-center gap-1.5 self-start rounded-full border px-3 sm:ml-0 text-[12.5px] font-medium transition-colors duration-150 print:hidden',
+          said
+            ? 'border-trace bg-trace text-ink'
+            : 'border-paper/30 text-paper/85 hover:border-paper/60 hover:text-paper',
+        )}
+      >
+        <Check size={13} strokeWidth={2.75} aria-hidden className={cn(!said && 'opacity-50')} />
+        {said ? 'Said today' : 'I said it'}
+      </button>
     </div>
   )
 }
@@ -65,11 +87,15 @@ function EntryCard({
   locked,
   testing,
   onUnlock,
+  said,
+  onSaid,
 }: {
   entry: ReviewEntry
   locked: boolean
   testing: boolean
   onUnlock: () => void
+  said: boolean
+  onSaid: () => void
 }) {
   const [shown, setShown] = useState(false)
 
@@ -115,7 +141,13 @@ function EntryCard({
           {entry.headline}
         </p>
       </div>
-      <SayIt text={entry.sayIt} hidden={testing && !shown} onReveal={() => setShown(true)} />
+      <SayIt
+        text={entry.sayIt}
+        hidden={testing && !shown}
+        onReveal={() => setShown(true)}
+        said={said}
+        onSaid={onSaid}
+      />
       <div className="px-5 py-4 sm:px-6 print:px-0 print:pt-1.5 print:pb-0">
         <Kicker className="flex items-center gap-1.5 text-bad print:hidden">
           <TriangleAlert size={12} aria-hidden /> Where the signal is lost
@@ -142,6 +174,8 @@ function LabGroup({
   testing,
   revealed,
   onReveal,
+  said,
+  onSaid,
 }: {
   lab: LabMeta
   entries: ReviewEntry[]
@@ -149,6 +183,8 @@ function LabGroup({
   testing: boolean
   revealed: Set<string>
   onReveal: (ladder: string) => void
+  said: string[]
+  onSaid: (ladder: string) => void
 }) {
   const shown = entries.filter(
     (entry) => isUnlocked(progress, entry.ladder) || revealed.has(entry.ladder),
@@ -176,6 +212,8 @@ function LabGroup({
               locked={!isUnlocked(progress, entry.ladder) && !revealed.has(entry.ladder)}
               testing={testing}
               onUnlock={() => onReveal(entry.ladder)}
+              said={said.includes(entry.ladder)}
+              onSaid={() => onSaid(entry.ladder)}
             />
           </li>
         ))}
@@ -188,6 +226,10 @@ export default function Review() {
   const { progress } = useProgress()
   const [testing, setTesting] = useLocalStorage('review-test', false)
   const [revealed, setRevealed] = useState<Set<string>>(() => new Set())
+  const [saidRecord, setSaidRecord] = useLocalStorage<SaidRecord>('review-said', EMPTY_SAID)
+  const today = localDate()
+  const said = saidOn(saidRecord, today)
+  const markSaid = (ladder: string) => setSaidRecord((prev) => toggleSaid(prev, ladder, today))
 
   const unlocked = REVIEW.filter((e) => isUnlocked(progress, e.ladder)).length
   const folded = REVIEW.filter(
@@ -195,6 +237,8 @@ export default function Review() {
   ).length
 
   const shown = REVIEW.length - folded
+  const open = REVIEW.filter((e) => isUnlocked(progress, e.ladder) || revealed.has(e.ladder))
+  const saidOpen = open.filter((e) => said.includes(e.ladder)).length
   const reveal = (ladder: string) => setRevealed((prev) => new Set(prev).add(ladder))
   const revealAll = () => setRevealed(new Set(REVIEW.map((e) => e.ladder)))
 
@@ -219,6 +263,15 @@ export default function Review() {
           <Chip tone={unlocked === REVIEW.length ? 'ok' : 'neutral'} className="self-start">
             {unlocked} of {REVIEW.length} worked through
           </Chip>
+          {shown > 0 && (
+            <Chip
+              tone={saidOpen === shown ? 'ok' : 'neutral'}
+              className="self-start"
+              aria-live="polite"
+            >
+              {saidOpen} of {shown} said today
+            </Chip>
+          )}
           {folded > 0 && (
             <Button variant="outline" size="sm" onClick={revealAll} className="self-start">
               Unfold the {folded} you have not reached
@@ -258,6 +311,8 @@ export default function Review() {
           testing={testing}
           revealed={revealed}
           onReveal={reveal}
+          said={said}
+          onSaid={markSaid}
         />
       ))}
     </div>

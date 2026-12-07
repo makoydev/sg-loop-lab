@@ -20,19 +20,21 @@ better, and adds an entry when done.
 
 ## Next candidates
 
-1. **Review page: mark lines as "said today".** A per-day checklist on
-   `#/review` stored in `localStorage`, reset each day.
-2. **Keyboard shortcuts for the hint ladder** (1–4 to switch rungs) with a
+1. **Keyboard shortcuts for the hint ladder** (1–4 to switch rungs) with a
    visible hint, without clashing with sliders or text inputs.
-3. **Week planner export**: download the calibrator's week plan as an `.ics`
+2. **Week planner export**: download the calibrator's week plan as an `.ics`
    file, generated in the browser.
-4. **Firefox and Safari pass**: check `mask-image` fades in `HScroll`, the
+3. **Firefox and Safari pass**: check `mask-image` fades in `HScroll`, the
    print layout, and `Reorder` drag on touch.
-5. **Link the review page to the out-loud drills.** On `#/review`, the
+4. **Link the review page to the out-loud drills.** On `#/review`, the
    opening and mixer entries could link straight to their rehearsal panels.
+5. **A streak on the review page**: how many days in a row every unfolded
+   line was said, kept in `localStorage` next to the daily marks.
 
 ## Done
 
+- 2026-12-07: "I said it" marks on `#/review` that clear at local midnight,
+  with a "said today" count (`src/modules/review/said.ts`).
 - 2026-12-07: Answer mixer "Now say it out loud" panel: time your own
   answer, tick the five parts you said, get the level and the most important
   missing part (`SpokenCheck.tsx`, `readSpoken`).
