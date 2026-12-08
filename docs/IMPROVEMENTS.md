@@ -20,19 +20,20 @@ better, and adds an entry when done.
 
 ## Next candidates
 
-1. **Keyboard shortcuts for the hint ladder** (1–4 to switch rungs) with a
-   visible hint, without clashing with sliders or text inputs.
-2. **Week planner export**: download the calibrator's week plan as an `.ics`
+1. **Week planner export**: download the calibrator's week plan as an `.ics`
    file, generated in the browser.
-3. **Firefox and Safari pass**: check `mask-image` fades in `HScroll`, the
+2. **Firefox and Safari pass**: check `mask-image` fades in `HScroll`, the
    print layout, and `Reorder` drag on touch.
-4. **Link the review page to the out-loud drills.** On `#/review`, the
+3. **Link the review page to the out-loud drills.** On `#/review`, the
    opening and mixer entries could link straight to their rehearsal panels.
-5. **A streak on the review page**: how many days in a row every unfolded
+4. **A streak on the review page**: how many days in a row every unfolded
    line was said, kept in `localStorage` next to the daily marks.
 
 ## Done
 
+- 2026-12-08: Keys 1 to 4 switch hint-ladder rungs, ignored in fields,
+  sliders and with modifiers; key hints on the rail for mouse users on wider
+  screens; locked rungs are announced (`src/lib/shortcuts.ts`).
 - 2026-12-07: "I said it" marks on `#/review` that clear at local midnight,
   with a "said today" count (`src/modules/review/said.ts`).
 - 2026-12-07: Answer mixer "Now say it out loud" panel: time your own
