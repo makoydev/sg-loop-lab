@@ -7,6 +7,7 @@ better, and adds an entry when done.
 ## Rules for a change
 
 - One focused improvement per run. Small and finished beats big and half done.
+- Format with Prettier using `.prettierrc.json` (no semicolons, single quotes).
 - `npm run check` must pass (type-check, oxlint with zero warnings, all tests, build).
 - Logic gets unit tests (`*.test.ts` next to it). UI must work at 390px wide
   with no sideways page scroll, by keyboard, and with `prefers-reduced-motion`.
@@ -20,17 +21,21 @@ better, and adds an entry when done.
 
 ## Next candidates
 
-1. **Week planner export**: download the calibrator's week plan as an `.ics`
-   file, generated in the browser.
-2. **Firefox and Safari pass**: check `mask-image` fades in `HScroll`, the
+1. **Firefox and Safari pass**: check `mask-image` fades in `HScroll`, the
    print layout, and `Reorder` drag on touch.
-3. **Link the review page to the out-loud drills.** On `#/review`, the
+2. **Link the review page to the out-loud drills.** On `#/review`, the
    opening and mixer entries could link straight to their rehearsal panels.
-4. **A streak on the review page**: how many days in a row every unfolded
+3. **A streak on the review page**: how many days in a row every unfolded
    line was said, kept in `localStorage` next to the daily marks.
+4. **Calendar reminders**: an optional alarm (say 10 minutes before) on the
+   exported week's sessions.
 
 ## Done
 
+- 2026-12-09: Week planner "Put it in your calendar": pick a first day, a
+  start time and every day or weekdays, preview the sessions, download an
+  `.ics` built in the browser (`src/modules/calibrator/calendar.ts`). Added
+  `.prettierrc.json` after a default-config run reformatted files.
 - 2026-12-08: Keys 1 to 4 switch hint-ladder rungs, ignored in fields,
   sliders and with modifiers; key hints on the rail for mouse users on wider
   screens; locked rungs are announced (`src/lib/shortcuts.ts`).

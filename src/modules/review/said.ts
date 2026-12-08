@@ -4,17 +4,13 @@
  * a box ticked once.
  */
 
+import { localDate } from '@/lib/dates'
+
+export { localDate }
+
 export type SaidRecord = { date: string; ladders: string[] }
 
 export const EMPTY_SAID: SaidRecord = { date: '', ladders: [] }
-
-/** Local calendar date as YYYY-MM-DD (not UTC, so it turns over at local midnight). */
-export function localDate(now: Date = new Date()): string {
-  const y = now.getFullYear()
-  const m = String(now.getMonth() + 1).padStart(2, '0')
-  const d = String(now.getDate()).padStart(2, '0')
-  return `${y}-${m}-${d}`
-}
 
 /** The ladders said on `today`; anything stored for another day counts as nothing. */
 export function saidOn(record: SaidRecord | null | undefined, today: string): string[] {

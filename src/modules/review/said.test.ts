@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { nextDay } from '@/lib/dates'
 import { localDate, saidOn, toggleSaid } from './said'
 
 describe('said today', () => {
@@ -25,7 +26,18 @@ describe('said today', () => {
   })
 
   it('survives a malformed stored value', () => {
-    const bad = { date: '2026-12-07', ladders: 'oops' } as unknown as { date: string; ladders: string[] }
+    const bad = { date: '2026-12-07', ladders: 'oops' } as unknown as {
+      date: string
+      ladders: string[]
+    }
     expect(saidOn(bad, '2026-12-07')).toEqual([])
+  })
+})
+
+describe('nextDay', () => {
+  it('rolls over months and years', () => {
+    expect(nextDay('2026-12-09')).toBe('2026-12-10')
+    expect(nextDay('2026-02-28')).toBe('2026-03-01')
+    expect(nextDay('2026-12-31')).toBe('2027-01-01')
   })
 })

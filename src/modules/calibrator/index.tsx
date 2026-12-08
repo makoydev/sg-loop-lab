@@ -25,6 +25,7 @@ import {
   type ArchetypeId,
   type RoundId,
 } from './data'
+import { CalendarExport } from './CalendarExport'
 import { LoopRing } from './LoopRing'
 
 /* ── hero ─────────────────────────────────────────────────────────────── */
@@ -405,6 +406,7 @@ function WeekPlanner({ archetype }: { archetype: Archetype }) {
           </ul>
         </div>
       </div>
+      <CalendarExport archetype={archetype} split={split} />
     </Card>
   )
 }
